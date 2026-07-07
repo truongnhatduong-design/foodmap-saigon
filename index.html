@@ -49,17 +49,21 @@
   .chip.active{background:var(--red);border-color:var(--red);color:#fff}
 
   /* GRID + CARD */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-  .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(61,35,23,.08);display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
-  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(61,35,23,.16)}
-  .thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+  .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(61,35,23,.08);border:1px solid #f4e8dc;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(61,35,23,.18)}
+  .thumb{height:160px;position:relative;overflow:hidden}
+  .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+  .thumb img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .card:hover .thumb img{transform:scale(1.08)}
+  .thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:44px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.28));pointer-events:none}
   .t1{background:linear-gradient(135deg,#ffe0b2,#ffcc80)} .t2{background:linear-gradient(135deg,#ffe5d9,#ffb4a2)}
   .t3{background:linear-gradient(135deg,#fff3c4,#ffe083)} .t4{background:linear-gradient(135deg,#d8f3dc,#b7e4c7)}
   .t5{background:linear-gradient(135deg,#e0f2fe,#bae6fd)} .t6{background:linear-gradient(135deg,#fde2e4,#fbb1bd)}
-  .area{position:absolute;top:10px;left:10px;background:rgba(61,35,23,.75);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
-  .hot{position:absolute;top:10px;right:10px;background:var(--gold);color:#5b3a00;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px}
+  .area{position:absolute;top:10px;left:10px;z-index:2;background:rgba(61,35,23,.78);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.3px;backdrop-filter:blur(2px)}
+  .hot{position:absolute;top:10px;right:10px;z-index:2;background:var(--gold);color:#5b3a00;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
-  .card-body h3{font-size:1.02rem;font-weight:750;min-height:2.7em}
+  .card-body h3{font-size:1.02rem;font-weight:750;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .price{margin:10px 0 14px;font-size:.95rem;color:var(--muted)}
   .price b{color:var(--red);font-size:1.25rem;font-weight:900}
   .btn{margin-top:auto;display:block;text-align:center;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;font-weight:800;padding:12px;border-radius:12px;font-size:.95rem;box-shadow:0 4px 12px rgba(238,77,45,.35);transition:.2s}
@@ -120,7 +124,7 @@
   <div class="grid">
 
     <div class="card" data-area="Tân Bình">
-      <div class="thumb t1">🍗<span class="area">Tân Bình</span><span class="hot">🔥 HOT</span></div>
+      <div class="thumb t1"><span class="fb">🍗</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-moi1h3j7tix7e2@resize_ss640x400!@crop_w640_h400_cT" alt="Gà rán và Mì Ý - Jollibee - Cộng Hòa" loading="lazy" onerror="this.remove()"><span class="area">Tân Bình</span><span class="hot">🔥 HOT</span></div>
       <div class="card-body">
         <h3>Gà rán và Mì Ý — Jollibee (Cộng Hòa)</h3>
         <p class="price">Giá chỉ từ <b>15.000đ</b></p>
@@ -129,7 +133,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t2">🍗<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t2"><span class="fb">🍗</span><img src="https://mms.img.susercontent.com/vn-11134259-7r98o-lwhwt2b9w7a373@resize_ss640x400!@crop_w640_h400_cT" alt="Gà Rán KFC - Thích Quảng Đức" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Gà Rán KFC — Thích Quảng Đức</h3>
         <p class="price">Giá chỉ từ <b>50.000đ</b></p>
@@ -138,7 +142,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t3">🍚<span class="area">Phú Nhuận</span><span class="hot">🔥 HOT</span></div>
+      <div class="thumb t3"><span class="fb">🍚</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsuad845on9g9f@resize_ss640x400!@crop_w640_h400_cT" alt="Cơm Tấm Phúc Lộc Thọ - Nguyễn Văn Trỗi" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span><span class="hot">🔥 HOT</span></div>
       <div class="card-body">
         <h3>Cơm Tấm Phúc Lộc Thọ — Nguyễn Văn Trỗi</h3>
         <p class="price">Giá chỉ từ <b>20.000đ</b></p>
@@ -147,7 +151,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t4">🥢<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t4"><span class="fb">🥢</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lstxtg4a2o5g35@resize_ss640x400!@crop_w640_h400_cT" alt="Bún Đậu Hand Made" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Bún Đậu Hand Made</h3>
         <p class="price">Giá chỉ từ <b>30.000đ</b></p>
@@ -156,7 +160,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t6">🍕<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t6"><span class="fb">🍕</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-mn3p3ow8h5vl70@resize_ss640x400!@crop_w640_h400_cT" alt="Domino Plaza" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Domino Plaza</h3>
         <p class="price">Giá chỉ từ <b>25.000đ</b></p>
@@ -165,7 +169,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t4">🥗<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t4"><span class="fb">🥗</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-mocl3ecse5n032@resize_ss640x400!@crop_w640_h400_cT" alt="Bún Nước Tương HEALTHY - Ngô Thị Thu Minh" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Bún Nước Tương HEALTHY — Ngô Thị Thu Minh</h3>
         <p class="price">Giá chỉ từ <b>29.900đ</b></p>
@@ -174,7 +178,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t2">🌶️<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t2"><span class="fb">🌶️</span><img src="https://mms.img.susercontent.com/vn-11134259-7ra0g-m7ajo15m9pgzf5@resize_ss640x400!@crop_w640_h400_cT" alt="Mì Cay Sasin - Lê Văn Sỹ" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Mì Cay Sasin — Lê Văn Sỹ</h3>
         <p class="price">Giá chỉ từ <b>43.000đ</b></p>
@@ -183,7 +187,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t5">🍜<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t5"><span class="fb">🍜</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsv98swbt9jt32@resize_ss640x400!@crop_w640_h400_cT" alt="Bánh Canh Chả Cá Nha Trang Bảo Bình" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Bánh Canh Chả Cá Nha Trang Bảo Bình — 78 Bùi Văn Thêm</h3>
         <p class="price">Giá chỉ từ <b>30.000đ</b></p>
@@ -192,7 +196,7 @@
     </div>
 
     <div class="card" data-area="Gò Vấp">
-      <div class="thumb t1">🥓<span class="area">Gò Vấp</span></div>
+      <div class="thumb t1"><span class="fb">🥓</span><img src="https://mms.img.susercontent.com/vn-11134513-7ra0g-m6ya77m24wo729@resize_ss640x400!@crop_w640_h400_cT" alt="Nem Nướng Bà Duyên - Nguyễn Thái Sơn" loading="lazy" onerror="this.remove()"><span class="area">Gò Vấp</span></div>
       <div class="card-body">
         <h3>Nem Nướng Bà Duyên — Đặc Sản Cuốn Miền Trung (Nguyễn Thái Sơn)</h3>
         <p class="price">Giá chỉ từ <b>18.000đ</b></p>
@@ -201,7 +205,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t3">🍗<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t3"><span class="fb">🍗</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsu8e9aicxw95a@resize_ss640x400!@crop_w640_h400_cT" alt="Cơm Gà Ta - Đặc Sản Phú Yên" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Cơm Gà Ta — Đặc Sản Phú Yên</h3>
         <p class="price">Giá chỉ từ <b>25.000đ</b></p>
@@ -219,7 +223,7 @@
   <div class="grid">
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t4">🍵<span class="area">Phú Nhuận</span><span class="hot">🔥 HOT</span></div>
+      <div class="thumb t4"><span class="fb">🍵</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-mp8vzj1yl4hu5a@resize_ss640x400!@crop_w640_h400_cT" alt="Phúc Long - Phổ Quang" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span><span class="hot">🔥 HOT</span></div>
       <div class="card-body">
         <h3>Phúc Long — Phổ Quang</h3>
         <p class="price">Giá chỉ từ <b>25.000đ</b></p>
@@ -228,7 +232,7 @@
     </div>
 
     <div class="card" data-area="Bình Thạnh">
-      <div class="thumb t5">🧋<span class="area">Bình Thạnh</span></div>
+      <div class="thumb t5"><span class="fb">🧋</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-mlsrrmxfr40190@resize_ss640x400!@crop_w640_h400_cT" alt="Trà Sữa Sunday Basic - Lê Quang Định" loading="lazy" onerror="this.remove()"><span class="area">Bình Thạnh</span></div>
       <div class="card-body">
         <h3>Trà Sữa Sunday Basic — Lê Quang Định</h3>
         <p class="price">Giá chỉ từ <b>15.000đ</b></p>
@@ -237,7 +241,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t6">🧋<span class="area">Phú Nhuận</span><span class="hot">💸 RẺ</span></div>
+      <div class="thumb t6"><span class="fb">🧋</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-mp4g1ueagd1d71@resize_ss640x400!@crop_w640_h400_cT" alt="Trà Sữa Maycha - Phổ Quang" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span><span class="hot">💸 RẺ</span></div>
       <div class="card-body">
         <h3>Trà Sữa Maycha — Phổ Quang</h3>
         <p class="price">Giá chỉ từ <b>12.000đ</b></p>
@@ -246,7 +250,7 @@
     </div>
 
     <div class="card" data-area="Gò Vấp">
-      <div class="thumb t3">🍹<span class="area">Gò Vấp</span></div>
+      <div class="thumb t3"><span class="fb">🍹</span><img src="https://mms.img.susercontent.com/vn-11134513-81ztc-mn6zoglf8mpx34@resize_ss640x400!@crop_w640_h400_cT" alt="Hồng Trà Ngô Gia - 520 Nguyễn Văn Công" loading="lazy" onerror="this.remove()"><span class="area">Gò Vấp</span></div>
       <div class="card-body">
         <h3>Hồng Trà Ngô Gia — 520 Nguyễn Văn Công</h3>
         <p class="price">Giá chỉ từ <b>16.000đ</b></p>
@@ -264,7 +268,7 @@
   <div class="grid">
 
     <div class="card" data-area="Bình Thạnh">
-      <div class="thumb t6">🫓<span class="area">Bình Thạnh</span><span class="hot">💸 RẺ</span></div>
+      <div class="thumb t6"><span class="fb">🫓</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsu2t38u7ttw52@resize_ss640x400!@crop_w640_h400_cT" alt="Bánh Tráng Chấm Cô Gánh" loading="lazy" onerror="this.remove()"><span class="area">Bình Thạnh</span><span class="hot">💸 RẺ</span></div>
       <div class="card-body">
         <h3>Bánh Tráng Chấm Cô Gánh — CC A4 Phan Xích Long</h3>
         <p class="price">Giá chỉ từ <b>1.000đ</b></p>
@@ -273,7 +277,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t4">🥟<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t4"><span class="fb">🥟</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsvasyvhbp2120@resize_ss640x400!@crop_w640_h400_cT" alt="Ăn Vặt Bụng Bự - Gỏi Cuốn Tôm Thịt" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Ăn Vặt Bụng Bự — Gỏi Cuốn Tôm Thịt (Huỳnh Văn Bánh)</h3>
         <p class="price">Giá chỉ từ <b>7.000đ</b></p>
@@ -282,7 +286,7 @@
     </div>
 
     <div class="card" data-area="Gò Vấp">
-      <div class="thumb t1">🥚<span class="area">Gò Vấp</span></div>
+      <div class="thumb t1"><span class="fb">🥚</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsvdl7n9z07893@resize_ss640x400!@crop_w640_h400_cT" alt="Gỏi Cuốn & Trứng Vịt Lộn Cô Bảy" loading="lazy" onerror="this.remove()"><span class="area">Gò Vấp</span></div>
       <div class="card-body">
         <h3>Gỏi Cuốn &amp; Trứng Vịt Lộn Cô Bảy — Phạm Văn Đồng</h3>
         <p class="price">Giá chỉ từ <b>7.000đ</b></p>
@@ -291,7 +295,7 @@
     </div>
 
     <div class="card" data-area="Phú Nhuận">
-      <div class="thumb t2">🥖<span class="area">Phú Nhuận</span></div>
+      <div class="thumb t2"><span class="fb">🥖</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsu8ytafgn89dd@resize_ss640x400!@crop_w640_h400_cT" alt="Bánh Mì Que Pháp - Thích Quảng Đức" loading="lazy" onerror="this.remove()"><span class="area">Phú Nhuận</span></div>
       <div class="card-body">
         <h3>Bánh Mì Que Pháp — Thích Quảng Đức</h3>
         <p class="price">Giá chỉ từ <b>10.000đ</b></p>
@@ -300,7 +304,7 @@
     </div>
 
     <div class="card" data-area="Tân Bình">
-      <div class="thumb t3">🍌<span class="area">Tân Bình</span></div>
+      <div class="thumb t3"><span class="fb">🍌</span><img src="https://mms.img.susercontent.com/vn-11134513-7r98o-lsvfncg2ffyx5a@resize_ss640x400!@crop_w640_h400_cT" alt="Chuối Chiên & Khoai Mỡ - Hoàng Văn Thụ" loading="lazy" onerror="this.remove()"><span class="area">Tân Bình</span></div>
       <div class="card-body">
         <h3>Chuối Chiên &amp; Khoai Mỡ — 159/2 Hoàng Văn Thụ</h3>
         <p class="price">Giá chỉ từ <b>15.000đ</b></p>
@@ -309,7 +313,7 @@
     </div>
 
     <div class="card" data-area="Tân Bình">
-      <div class="thumb t5">🍙<span class="area">Tân Bình</span><span class="hot">💸 RẺ</span></div>
+      <div class="thumb t5"><span class="fb">🍙</span><img src="https://mms.img.susercontent.com/vn-11134259-7r98o-lwb8wnsdbvmj99@resize_ss640x400!@crop_w640_h400_cT" alt="Xôi Chiên - Trần Khắc Chân" loading="lazy" onerror="this.remove()"><span class="area">Tân Bình</span><span class="hot">💸 RẺ</span></div>
       <div class="card-body">
         <h3>Xôi Chiên — Trần Khắc Chân</h3>
         <p class="price">Giá chỉ từ <b>4.000đ</b></p>
@@ -327,7 +331,7 @@
 
 <footer>
   <b>FoodMap Sài Gòn</b> · Tổng hợp quán ngon Tân Bình – Phú Nhuận – Gò Vấp – Bình Thạnh
-  <p class="disc">Trang có chứa liên kết tiếp thị liên kết (affiliate) tới ShopeeFood. Giá "chỉ từ" tham khảo tại thời điểm cập nhật, có thể thay đổi theo quán và khuyến mãi.</p>
+  <p class="disc">Trang có chứa liên kết tiếp thị liên kết (affiliate) tới ShopeeFood. Giá "chỉ từ" tham khảo tại thời điểm cập nhật, có thể thay đổi theo quán và khuyến mãi. Hình ảnh thuộc về quán/ShopeeFood.</p>
 </footer>
 
 <div class="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">↑</div>
